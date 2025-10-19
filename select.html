@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products - Lucky Turbo</title>
+  <link rel="stylesheet" href="style.css">
+<style>
+    /* RESET */
+    * {margin: 0; padding: 0; box-sizing: border-box;}
+
+    body {
+      background: radial-gradient(circle at center, #0b0f19, #000);
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+    }
+
+    /* NAVBAR */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      background: rgba(0, 0, 0, 0.8);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+      color: #00ffff;
+    }
+
+    .logo img {
+      height: 35px;
+      margin-right: 10px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      gap: 25px;
+      transition: all 0.4s ease;
+    }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #00ffff;
+    }
+
+    /* DROPDOWN */
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      top: 20px;
+      background: rgba(20, 20, 20, 0.95);
+      border-radius: 8px;
+      min-width: 180px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .dropdown-content a {
+      display: block;
+      padding: 10px;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .dropdown-content a:hover {
+      background: #00ffff22;
+      color: #00ffff;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    /* HAMBURGER */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+    }
+
+    .hamburger div {
+      width: 25px;
+      height: 3px;
+      background-color: #00ffff;
+      border-radius: 5px;
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      .hamburger {
+        display: flex;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        flex-direction: column;
+        width: 100%;
+        background: rgba(0, 0, 0, 0.95);
+        display: none;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .dropdown-content {
+        position: static;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">
+      <img src="c:\Users\Administrator\Downloads\cf32a620bfad70463ccee2f036fa2a3d-removebg-preview.png" alt="Logo" /> Lucky Turbo Repairing Center
+    </div>
+
+    <div class="hamburger" onclick="toggleMenu()">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li class="dropdown">
+        <a href="service.html">Services ▾</a>
+        <div class="dropdown-content">
+          <a href="turbo.html">Turbocharger</a>
+          <a href="box.html">Steering Box</a>
+          <a href="rack.html">Steering Rack</a>
+          <a href="motor.html">Hydraulic Motor</a>
+          <a href="pump.html">Hydraulic Pump</a>
+          <a href="dryer.html">Air Dryer</a>
+          <a href="brake.html">Brake Diaphragm</a>
+        </div>
+      </li>
+      <li><a href="select.html">Select</a></li>
+      <li><a href="faq.html">FAQs</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Futuristic Glowing Lines Background -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Products Section -->
+  <section class="services fade-in">
+    <h2>Our Products</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Turbocharger</h3>
+        <img src="images/turbo1.jpg" alt="Turbo" style="width:100%;border-radius:8px;">
+        <p>Top-quality turbochargers for all vehicle types.</p>
+      </div>
+      <div class="card">
+        <h3>Hydraulic Pump</h3>
+        <img src="images/pump1.jpg" alt="Pump" style="width:100%;border-radius:8px;">
+        <p>Durable hydraulic pumps for trucks, SUVs, and cars.</p>
+      </div>
+      <div class="card">
+        <h3>Brake Diaphragm</h3>
+        <img src="images/brake1.jpg" alt="Brake" style="width:100%;border-radius:8px;">
+        <p>High-performance brake diaphragms for safety.</p>
+      </div>
+    </div>
+  </section>
+
+
+   <!-- Footer -->
+    <footer class="section">
+      <p>Phone: +977 9851298786 | WhatsApp: +977 9851298786 | Email: contact@lucky-turbo.com</p>
+      <p>Address: Pepsicola Lane, Jadibuti chowk, Nepal</p>
+      <p>© 2025 Lucky Turbo Repairing Center. All rights reserved.</p>
+    </footer>
+    
+  <script src="script.js"></script>
+</body>
+</html>
